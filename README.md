@@ -14,19 +14,19 @@ Demo film (2 min 1 s): https://youtu.be/VEz6ia2LPAk. It was made on 20 Nov 2026,
 | Registration | Registered (UTC) | Package | What the node decided |
 |---|---|---|---|
 | 86 | 17 Nov 2026 | r8a, keccak256 `0x46e8c542…ca37` | Rejected: 68.97% on 29 hidden pairs (20 of 29), below the 70% floor |
-| 87 | 18 Nov 2026 | r8c, keccak256 `0x9252f2fe8fc50b6cc7e6716594a1190016a619ab65f22828dd3d257cca6c8c31` | Promoted as the family's first Canonical module: 75.86% on 29 pairs (22 of 29), floor 70% |
-| 96 (another author) | 18 Nov 2026 | | Promoted over incumbent 87: 79.31% against 75.86% on 29 pairs, required margin 2.00 points |
+| 87 | 18 Nov 2026 | r8c, keccak256 `0x9252f2fe8fc50b6cc7e6716594a1190016a619ab65f22828dd3d257cca6c8c31` | Promoted as the family's first Canonical module: 75.86% on 29 pairs (22 of 29), floor 70%. Superseded on 27 Nov 2026, when the node changed its foundation model |
+| 96 (another author) | 18 Nov 2026 | | Promoted over incumbent 87: 79.31% against 75.86% on 29 pairs, required margin 2.00 points. Superseded on 27 Nov 2026 by the same change |
 | 200 | 23 Nov 2026 | r10, keccak256 `0x71959fd8…9208` | Rejected at the public check: 10 of 15 pairs (66.7%), below the 70% floor |
 | 229 | 24 Nov 2026 | r11, keccak256 `0x572e09ed…cc5b` | Rejected at the public check: 9 of 15 pairs (60.0%) |
 | 241 | 25 Nov 2026 | r12b, keccak256 `0x17509351…5ebe` | Rejected at the public check: 10 of 15 pairs (66.7%) |
 
-**This entry does not claim Canonical status.** Registration 87 held it for part of 18 Nov 2026: it was registered at 00:33 UTC and replaced at 06:49 UTC. In the registry as read on 25 Nov 2026, 96 is the Canonical module and 87 is recorded as replaced, ranked second. Our three later packages failed the node's public check of 15 pairs and never reached a hidden round; see "Later packages" below.
+**This entry does not claim Canonical status.** Registration 87 held it for part of 18 Nov 2026: it was registered at 00:33 UTC and replaced at 06:49 UTC. 96 then held the slot until 27 Nov 2026 at 18:42 UTC, when the node changed its foundation model (from `0a49b325…` to `675c4647…`). As read on 29 Nov 2026, the registry records 87 and 96 both as superseded, no module holds the Canonical slot, and the general intent falls back to the generic scorer. 87's record adds that it is not a rollback candidate. Our three later packages failed the node's public check of 15 pairs and never reached a hidden round; see "Later packages" below.
 
 Check it yourself:
 
 ```bash
 curl -s "https://devnode.telegraphprotocol.com/api/wasm?intent=SANCTIONS_SCREENING_MATCH&resolve=SANCTIONS_SCREENING_MATCH_GENERAL" \
-  | jq '[.. | objects | select(has("registration_id")) | select(.registration_id | IN(87, 96, 200, 229, 241))] | unique_by(.registration_id) | .[] | {registration_id, stage, eval_score, rank, wasm_hash, wasm_url, reason: (.eval.reason // .rejection_reason)}'
+  | jq '[.. | objects | select(has("registration_id")) | select(.registration_id | IN(87, 96, 200, 229, 241))] | unique_by(.registration_id) | .[] | {registration_id, stage, activation_status, eval_score, rank, wasm_hash, wasm_url, decision: .eval.reason, status: .rejection_reason}'
 ```
 
 Saved copies, read on 20 Nov 2026, are in `evidence/`:
@@ -37,13 +37,15 @@ Saved copies, read on 20 Nov 2026, are in `evidence/`:
 
 `baseline/run.sh` downloads the package from the address in the registry and stops if its keccak256 is not the registered hash. It matched on 20 Nov 2026.
 
-## Fair comparison with the current Canonical module
+## Fair comparison with registration 96
+
+Registration 96 held the Canonical slot from 18 to 27 Nov 2026. From here on, "Canonical" means 96.
 
 **On the node.** In the round that replaced us, the registry records both modules on 29 pairs: registration 96 at 79.31% (23 of 29) and ours at 75.86% (22 of 29). That establishes the node's decision. It is too small a sample to show that either module is better in general.
 
 Two more readings from the registry: ours scored 22 of 29 in its own first round as well, and in registration 151's round on 19 Nov the incumbent, 96, is recorded at 68.97% (20 of 29).
 
-**Offline, on public test files, same scorer.** `baseline/run.sh` downloads both registered packages from the addresses in the node's registry, checks them against the registered hashes, and scores them with Telegraph's released Foundation graph. A pair counts only when the better answer scores strictly higher, as on the node.
+**Offline, on public test files, same scorer.** `baseline/run.sh` downloads both registered packages from the addresses in the node's registry, checks them against the registered hashes, and scores them with Telegraph's released Foundation graph (`modernbert-base-lora16-v1`, the model both packages were built for and the node ran until 27 Nov). A pair counts only when the better answer scores strictly higher, as on the node.
 
 | Test file | Pairs | Ours (87) | Canonical (96) |
 |---|---:|---:|---:|
