@@ -17,7 +17,9 @@ for line in open(HERE / "scores.jsonl"):
         raise SystemExit(f"non-finite score for {key}")
     won[key][seen[key]] = c > r  # strictly higher, as on the node
     seen[key] += 1
-pkgs = ["reg87", "reg96"]  # both registrations must be present
+pkgs = [p for p in ("reg87", "reg96") if any(k[0] == p for k in seen)]  # 96 may be absent: its address stopped serving on 29 Nov 2026
+if "reg87" not in pkgs:
+    raise SystemExit("scores.jsonl has no scores for reg87")
 for p in pkgs:  # every package must have exactly one score per fixture row, no more and no fewer
     for name, rs in rows.items():
         if seen[(p, name)] != len(rs):

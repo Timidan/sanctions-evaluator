@@ -45,7 +45,7 @@ Registration 96 held the Canonical slot from 18 to 27 Nov 2026. From here on, "C
 
 Two more readings from the registry: ours scored 22 of 29 in its own first round as well, and in registration 151's round on 19 Nov the incumbent, 96, is recorded at 68.97% (20 of 29).
 
-**Offline, on public test files, same scorer.** `baseline/run.sh` downloads both registered packages from the addresses in the node's registry, checks them against the registered hashes, and scores them with Telegraph's released Foundation graph (`modernbert-base-lora16-v1`, the model both packages were built for and the node ran until 27 Nov). A pair counts only when the better answer scores strictly higher, as on the node.
+**Offline, on public test files, same scorer.** `baseline/run.sh` downloads both registered packages from the addresses in the node's registry (96's no longer serves; see "Run it"), checks them against the registered hashes, and scores them with Telegraph's released Foundation graph (`modernbert-base-lora16-v1`, the model both packages were built for and the node ran until 27 Nov). A pair counts only when the better answer scores strictly higher, as on the node.
 
 | Test file | Pairs | Ours (87) | Canonical (96) |
 |---|---:|---:|---:|
@@ -149,7 +149,7 @@ pip install -r requirements.txt
 ./baseline/run.sh
 ```
 
-It prints the table above with file names in place of the labels. The original 1,268-pair run took 28 minutes on 12 threads (`THREADS=12 ./baseline/run.sh`); the reduced public set has not been timed separately. Then, for the published rows:
+It prints the table above with file names in place of the labels. **Registration 96's registered address stopped serving on 29 Nov 2026**: its author's repository was removed, and its licence forbids anyone re-hosting it. So a fresh run scores registration 87 alone and says so. The figures for 96 on this page come from the 20 Nov run in `evidence/clean-run-2026-11-20/`. With a copy of 96 at `baseline/pkg/reg96.safetensors`, the script checks it against the registered hash and scores both. The original 1,268-pair run took 28 minutes on 12 threads (`THREADS=12 ./baseline/run.sh`); the reduced public set has not been timed separately. Then, for the published rows:
 
 ```bash
 ./baseline/published_rows.sh
