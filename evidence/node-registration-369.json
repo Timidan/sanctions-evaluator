@@ -1,0 +1,53 @@
+{
+  "read_at_utc": "2026-12-01T06:00Z",
+  "source": "GET https://devnode.telegraphprotocol.com/api/wasm?intent=SANCTIONS_SCREENING_MATCH&resolve=SANCTIONS_SCREENING_MATCH_GENERAL",
+  "resolve": {
+    "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+    "class": "judgment",
+    "served_by": "SANCTIONS_SCREENING_MATCH",
+    "inherited": true,
+    "scorer": "judgment",
+    "routed": true
+  },
+  "registration": {
+    "rank": 1,
+    "registration_id": 369,
+    "author_address": "0xc82e3a196d25841eab45fff5ce2a64f5d986370d",
+    "intent_id": "SANCTIONS_SCREENING_MATCH",
+    "wasm_url": "https://sanctions.eval.timidan.xyz/mc4/SANCTIONS_SCREENING_MATCH.safetensors",
+    "wasm_runnable_url": "https://sanctions.eval.timidan.xyz/mc4/runnable",
+    "wasm_hash": "7ed304520f37a0d445256ae41adcc480d0a10808e084188258c84250990e7c5e",
+    "activation_status": "active",
+    "stage": "canonical",
+    "bond_amount": 0,
+    "is_champion": true,
+    "eval_score": 0.79310346,
+    "eval": {
+      "decision": "first_canonical",
+      "reason": "promoted: first Canonical for SANCTIONS_SCREENING_MATCH at 79.31% on 29 pairs (floor 70%, corpus d018e784093b)",
+      "corpus_version": "d018e784093b03726441d398ec44cd238c047b43da4b2b76ffb9a962ba953916",
+      "sample_root": "398a5b8732a644acc1bb7f50fef0aeeebace08f1373f3e7f0cf0fbee81bea79c",
+      "seed": {
+        "epoch_id": 91,
+        "block_hash": "08ee4d1480846cf599b6ab3cbf18f828d0943e85385f106d22921fda28f20655",
+        "intent_id": "SANCTIONS_SCREENING_MATCH",
+        "corpus_version": "d018e784093b03726441d398ec44cd238c047b43da4b2b76ffb9a962ba953916",
+        "seed": "5b0c75e40dfab6e689f194c254266ee9a050e521e68abd20c406e233466ea1f8"
+      },
+      "candidate_win_rate": 0.7931034482758621,
+      "candidate_pairs": 29,
+      "replacement_margin": 0.02,
+      "min_win_rate": 0.7,
+      "child_min_win_rate": 0.6,
+      "rank": 1,
+      "round_candidates": 1,
+      "foundation_hash": "675c4647469e021e184631ad5bf2b68ca518fcdc192100eee439a420a757300c",
+      "engine_hash": "7927d9c857e575ac21b3f2a7b6d5b2fa0d1af8f2c8dd68ef75078ff56ef9a5e8",
+      "tokenizer_hash": "8bfb874b90f3b3ea9481289bf351eef77462f0935f526ea107f53789708cc5d4",
+      "precision": "wasm-f32",
+      "input_root": "b6ad950d679c8d40cadd6e45ab065489b880344a7c4aa90ac98b622c9bc898a3"
+    },
+    "registered_at": "2026-12-01T02:48:01Z",
+    "updated_at": "2026-12-01T05:56:13Z"
+  }
+}

@@ -7,7 +7,7 @@ An entry in the Evaluators track of Telegraph Hackathon Season II. It has two pa
 
 Network activity used Telegraph's test network on Ethereum Sepolia; the comparisons ran locally with ONNX Runtime. Nothing here is a production result.
 
-Demo film (2 min 1 s): https://youtu.be/VEz6ia2LPAk. It was made on 20 Nov 2026, before the three later registrations below.
+Demo film (2 min 1 s): https://youtu.be/VEz6ia2LPAk. It was made on 20 Nov 2026, before the later registrations below.
 
 ## The network record
 
@@ -19,19 +19,31 @@ Demo film (2 min 1 s): https://youtu.be/VEz6ia2LPAk. It was made on 20 Nov 2026,
 | 200 | 23 Nov 2026 | r10, keccak256 `0x71959fd8…9208` | Rejected at the public check: 10 of 15 pairs (66.7%), below the 70% floor |
 | 229 | 24 Nov 2026 | r11, keccak256 `0x572e09ed…cc5b` | Rejected at the public check: 9 of 15 pairs (60.0%) |
 | 241 | 25 Nov 2026 | r12b, keccak256 `0x17509351…5ebe` | Rejected at the public check: 10 of 15 pairs (66.7%) |
+| 319 | 30 Nov 2026 | mcfull, keccak256 `0x6044025a…3096`, for the new foundation model | Rejected: 65.52% on 29 hidden pairs (19 of 29) |
+| 343 | 30 Nov 2026 | mclr2, keccak256 `0x295ec9ca…3090`, for the new foundation model | Rejected: 65.52% on 29 hidden pairs (19 of 29), a different sample |
+| 350 | 30 Nov 2026 | mc240k, keccak256 `0xdf33ef49…1c18`, for the new foundation model | Rejected: 50.00% on 30 hidden pairs (15 of 30) |
+| 369 | 1 Dec 2026 | mcfull at strength 0.9, keccak256 `0x7ed304520f37a0d445256ae41adcc480d0a10808e084188258c84250990e7c5e`, for the new foundation model | Promoted as the family's first Canonical module on the new foundation model: 79.31% on 29 hidden pairs (23 of 29), floor 70%. It was the only candidate in its round |
 
-**This entry does not claim Canonical status.** Registration 87 held it for part of 18 Nov 2026: it was registered at 00:33 UTC and replaced at 06:49 UTC. 96 then held the slot until 27 Nov 2026 at 18:42 UTC, when the node changed its foundation model (from `0a49b325…` to `675c4647…`). As read on 29 Nov 2026, the registry records 87 and 96 both as superseded, no module holds the Canonical slot, and the general intent falls back to the generic scorer. 87's record adds that it is not a rollback candidate. Our three later packages failed the node's public check of 15 pairs and never reached a hidden round; see "Later packages" below.
+**Registration 369 holds the Canonical slot, as read on 1 Dec 2026 at 05:59 UTC.** The node promoted it at 05:56 UTC as the first Canonical module for this family on the new foundation model: 23 of 29 hidden pairs (79.31%), against a floor of 70%. The general intent now resolves to it (`served_by: SANCTIONS_SCREENING_MATCH`, `routed: true`); until then it fell back to the generic scorer. The limits of that result:
+
+- **It needed only the floor.** It was the only candidate in its round. A module that beats it by the 2-point margin replaces it.
+- **It is not a newly trained model.** It is registration 319's adapter with its change from the base model scaled to 0.9. 319 was rejected at 19 of 29 on another sample of the same pool version.
+- **It was our fourth try against that pool version.** The four registrations together ordered 76 of 117 hidden pairs correctly (65%); 319 and 369 together, 42 of 58 (72%). One sample of 29 does not show that this adapter sits well above the floor.
+
+Earlier: registration 87 held the slot for part of 18 Nov 2026 (registered at 00:33 UTC, replaced at 06:49 UTC). 96 then held it until 27 Nov 2026 at 18:42 UTC, when the node changed its foundation model (from `0a49b325…` to `675c4647…`). The registry records 87 and 96 both as superseded, and adds that 87 is not a rollback candidate. Packages r10, r11 and r12b failed the node's public check of 15 pairs and never reached a hidden round; see "Later packages" below. Four packages built for the new foundation model reached the hidden round: three were rejected there on 30 Nov and the fourth was promoted on 1 Dec; see "After the foundation change".
 
 Check it yourself:
 
 ```bash
 curl -s "https://devnode.telegraphprotocol.com/api/wasm?intent=SANCTIONS_SCREENING_MATCH&resolve=SANCTIONS_SCREENING_MATCH_GENERAL" \
-  | jq '[.. | objects | select(has("registration_id")) | select(.registration_id | IN(87, 96, 200, 229, 241))] | unique_by(.registration_id) | .[] | {registration_id, stage, activation_status, eval_score, rank, wasm_hash, wasm_url, decision: .eval.reason, status: .rejection_reason}'
+  | jq '[.. | objects | select(has("registration_id")) | select(.registration_id | IN(87, 96, 200, 229, 241, 319, 343, 350, 369))] | unique_by(.registration_id) | .[] | {registration_id, stage, activation_status, eval_score, rank, wasm_hash, wasm_url, decision: .eval.reason, status: .rejection_reason}'
 ```
 
-Saved copies, read on 20 Nov 2026, are in `evidence/`:
+Saved copies, read on 20 Nov 2026 unless a line says otherwise, are in `evidence/`:
 
 - `node-registrations-86-87-96.json` and `node-registration-151.json`: the registry records quoted on this page.
+- `node-registrations-319-343-350.json`: the records of the three 30 Nov registrations, read on 30 Nov 2026 at 23:17 UTC.
+- `node-registration-369.json`: the record of registration 369 and the general intent's resolve record, read on 1 Dec 2026 at 06:00 UTC.
 - `sepolia-registration-receipts.jsonl`: the two registration transactions on Ethereum Sepolia (87 is `0x16410d9d50789f56656ee80b53eabb8f5030058f7ea0ea43c66cab6f38ae5aad`, 86 is `0xa9d18acb01ab383d352f70ab886782c6a17cdb494011c076bd4eafce14272b9d`), both sent to Telegraph's contract `0x72a70e949362670Bf8bceAd24eFC5b8f950aa08b`.
 - `clean-run-2026-11-20/`: a full run of the comparison below from a clean copy, with package and test-file hashes. The run covered all 1,268 original pairs; the public scores and table were filtered afterwards to the 1,136 pairs kept here.
 
@@ -39,7 +51,7 @@ Saved copies, read on 20 Nov 2026, are in `evidence/`:
 
 ## Fair comparison with registration 96
 
-Registration 96 held the Canonical slot from 18 to 27 Nov 2026. From here on, "Canonical" means 96.
+Registration 96 held the Canonical slot from 18 to 27 Nov 2026. In this section, "Canonical" means 96.
 
 **On the node.** In the round that replaced us, the registry records both modules on 29 pairs: registration 96 at 79.31% (23 of 29) and ours at 75.86% (22 of 29). That establishes the node's decision. It is too small a sample to show that either module is better in general.
 
@@ -106,11 +118,63 @@ The offline columns use `score_pairs.py` on the same files as the tables above. 
 - When two answers differ in one fact and the right one carries a note, it ordered 19 of 50 correctly on reviewer B's unseen set; registration 87 ordered 32.
 - Before registration, reviewer B passed its file, training data and reported numbers. Reviewer A did not pass the data check: 25 listed entities that are twin partners in our withheld rows are named in training pairs carried over from r11. The withheld names themselves are not in training, and no withheld row is in any set scored here.
 
+### After the foundation change: registrations 319, 343, 350 and 369
+
+On 27 Nov 2026 the node moved to a new foundation model (MiniCheck DeBERTa-v3-Large, 512 tokens, release `minicheck-deberta-v3-large-512-v1`). Every adapter built for the old model was retired, ours included. On 30 Nov we trained three adapters for the new model and registered them. Each got past the node's public check and was scored on hidden pairs. None reached the 70% floor. On 1 Dec we registered a fourth package, the first adapter at reduced strength, and the node promoted it at 23 of 29.
+
+| Package | Registration | Training pairs, learning rate | Our validation file (1,500) | Public test files (1,136) | Rows in our own style (290) | Node, hidden pairs |
+|---|---|---|---:|---:|---:|---|
+| mcfull | 319 | 120,000 at 0.0001 | 80.6% | 960 | 230 | 19 of 29 (65.5%) |
+| mclr2 | 343 | the same 120,000 at 0.0002 | 83.1% | 930 | 235 | 19 of 29 (65.5%) |
+| mc240k | 350 | 240,000 at 0.0002 | 85.5% | 953 | 252 | 15 of 30 (50.0%) |
+| mcfull at strength 0.9 | 369 | none: 319's adapter, scaled | not scored | 958 | 223 | 23 of 29 (79.3%) |
+| r8c on the old model, for comparison | 87 | 389,448 at 0.0002 | 85.6% | 816 | 251 | 22 of 29 (75.9%) |
+
+- **Four different samples.** The registry records a different sample root for each round and the same pool version (`d018e784093b…`) for all four. The three rejected adapters ordered 53 of 88 hidden pairs correctly; with 369, the four ordered 76 of 117.
+- **The best adapter on our files did worst on the node.** mc240k led the other two on our validation file and on the rows in our own style, and matched r8c on both. It ordered 15 of 30 hidden pairs.
+- **Public check.** By our server's log, which holds token counts and scores and no text, 369 ordered 14 of the node's 15 public pairs; 343 ordered 13 and 350 ordered 11. 319's log was not kept.
+- **369 was promoted on the new model on 1 Dec 2026 at 05:56 UTC** and held the slot as read at 05:59 UTC. Until 05:56 UTC that day no module held it and the general intent fell back to the generic scorer. The top of this page says what the result does and does not show.
+- **Training data.** No new pairs. Each run used the first 120,000 or 240,000 pairs of one fixed shuffle of r8c's training set, for one epoch on a free Kaggle T4. So some of our pool rows are in them: 164 of the 298 in the 120,000 and 254 in the 240,000. 369 has 319's training data, so the 164 apply to it. No text the node sent was logged, read or used in training.
+- **How the offline columns were made.** On a GPU at half precision with the training kit, not with `score_pairs.py`, which is built for the old foundation model. On four texts per package the released engine and the GPU agreed to within 0.01 of a score.
+- **A modified scoring server.** For these four registrations our server ran a changed copy of Telegraph's `adapterexec` that scores the texts of a batch on three engine instances at once; the released one scores them one after another. The scores are unchanged: for each package, four texts sent through our public address returned the same bits as the released `adapterbuild --score`. The node's 30-text public check took five to six minutes on it (measured for 343, 350 and 369). The patch is not in this repository; judges can have it on request.
+- **A kit setting we overrode.** The released kit's class table lists this family as `hybrid`, and the node registers it as `judgment`. We validated the packages with that entry removed.
+- **Check them.** Each package is served at the address in its registry record. The first three matched their registered hashes on 30 Nov 2026, and all four on 1 Dec. The registration transactions on Ethereum Sepolia are `0x477cb96340f7525a4ffecd094652d65f310450c6a7de5d2e9c267aefc81db9e0` (319), `0x94cdc16604b40af2f70aab6dab8fccafed0d9597c8f40394846ab2e1fe84c414` (343), `0xbf8827109f85c12816cc0195749230f79462e668f71d6112a7a57aeeb8445ed7` (350) and `0xf2c76dce0c00d232b37b459c8f43f813d1c3a5069d3f7c6d50b4df94c92a7c94` (369). To check 369's file, `curl -fsSL https://sanctions.eval.timidan.xyz/mc4/SANCTIONS_SCREENING_MATCH.safetensors | openssl dgst -keccak-256` should print `7ed30452…7c5e` in full. `score_pairs.py` and `baseline/run.sh` are built for the old foundation model and do not score these four packages; Telegraph's released kit does (`adapterbuild lora --score`), with the class setting described above.
+
+#### How the fourth package was chosen
+
+- **What it is.** mcfull with every LoRA `B` matrix multiplied by 0.9 and the two-class head moved to base + 0.9 × (trained − base). No training. Strength 1 is mcfull as registered in 319; strength 0 is the base model with no adapter.
+- **The rule.** Add up three sets of files that are least like our training data: the public test files (1,136 pairs), another contributor's published rows (1,000) and reviewer B's unseen set (200). A candidate needs at least 200 of 290 on rows in our own style and 170 of 200 on pairs from fexx301's public generator, a style our training set includes. Candidates within 35 pairs of the best total are tied, and a tie goes to the lowest strength.
+- **When it was written.** Late on 30 Nov, before any scaled or retrained adapter had been scored. It was not blind in two ways. The three registered adapters' scores on these files were already known. And strengths 0.9, 1.1, 1.25 and 1.5 were added as candidates after the first set (0.25, 0.5 and 0.75) had been scored.
+
+| Candidate | The three sets (2,336) | Rows in our own style (290) | fexx301-generator pairs (200) |
+|---|---:|---:|---:|
+| mcfull at 1.25 | 2,089 | 240 | 182 |
+| mcfull at 1.1 | 2,077 | 235 | 187 |
+| mcfull at 1.0 (registration 319) | 2,073 | 230 | 187 |
+| **mcfull at 0.9 (registration 369)** | 2,059 | 223 | 186 |
+| mclr2 (343) | 2,025 | 235 | 187 |
+| mc240k (350) | 2,016 | 252 | 192 |
+| mcfull at 0.75 | 2,003 | 218 | 185 |
+| mcfull at 1.5 | 1,973 | 240 | 176 |
+| A retrain on a more varied mix | 1,882 | 244 | 192 |
+| mcfull's recipe with another random seed | 1,797 | 228 | 186 |
+| Base model, no adapter | 1,265 | 162 | 100 |
+
+Four strengths of mcfull, 0.9 to 1.25, were within 35 pairs of the best, and the rule took the lowest. What this does not show:
+
+- **It does not show that 0.9 is better than 1.0.** The node recorded 19 of 29 for 1.0 and 23 of 29 for 0.9, on two different samples.
+- **These files cannot rank training recipes.** The same recipe as mcfull with only the random seed changed scored 1,797 against 2,073, a gap of 276 pairs, which is wider than the gap between any two recipes in the table. So mcfull's lead on these files is at least partly its seed, and 35 pairs was too narrow a band for comparing separately trained adapters. That run finished at 03:58 UTC on 1 Dec, after 369's registration was sent at 02:36 UTC.
+- **The retrain is not a test of a varied mix.** It used 48,184 pairs (the earlier set of 12,184 once, plus 36,000 from our generator) at learning rate 0.0002. It differs from mcfull in size, learning rate and mix at once.
+- **The files were used to choose.** They are not an unseen test of 369.
+- **The check was of arithmetic.** Before registration, reviewer B applied the rule to the table as it then stood, with the candidate names hidden and without the second-seed row, and reached the same pick. That confirms the rule was applied as written, and says nothing about whether it is a good rule.
+
+The scaling script, the rule script and the full score table are not in this repository; judges can have them on request. Only 319, 343, 350 and 369 were registered.
+
 ## Things a judge should know
 
-- **Our pool rows are in our training set.** All 298 sanctions rows we contributed to the pool (below) are included twice in the adapter's 389,448 training pairs. Its hidden-pool scores are therefore not wholly independent of its training data. Telegraph documents that the hidden sample is drawn evenly across contributors, but we have not established how many of our rows were in either 29-pair sample, and we have not measured how much this changed the result. Offline, registration 87 orders 283 of those 298 rows correctly and registration 96 orders 144. On 290 separate rows in our own style that are not in training, ours orders 251. The later packages (registrations 200, 229 and 241) were trained without the 298 rows; r12b orders 263 of them.
+- **Our pool rows are in our training set.** All 298 sanctions rows we contributed to the pool (below) are included twice in the adapter's 389,448 training pairs. Its hidden-pool scores are therefore not wholly independent of its training data. Telegraph documents that the hidden sample is drawn evenly across contributors, but we have not established how many of our rows were in either 29-pair sample, and we have not measured how much this changed the result. Offline, registration 87 orders 283 of those 298 rows correctly and registration 96 orders 144. On 290 separate rows in our own style that are not in training, ours orders 251. The later packages (registrations 200, 229 and 241) were trained without the 298 rows; r12b orders 263 of them. Registration 369, promoted on 1 Dec 2026, was trained on 164 of the 298.
 - **We also run an app that buys sanctions screening**, [Paysheet](https://github.com/Timidan/paysheet), entered in the Apps & Agents track. We run no provider.
-- **Qualification feedback.** Telegraph's documented remote check sends public qualification pairs to the author's runnable address. Validators run the hidden competition separately; the documented protocol does not send those pairs to the author's endpoint. Aggregate observations from our executor (token counts and scores) and our public-check results informed development, as the training builder's header describes. Our own statement, which this repository cannot prove: the server runs Telegraph's `adapterexec` unchanged, its log holds token counts and scores and no request text, and we did not train on text the node sent. Judges can have the log on request. r12b is the clearest case of this feedback; "Later packages" above says exactly what was used.
+- **Qualification feedback.** Telegraph's documented remote check sends public qualification pairs to the author's runnable address. Validators run the hidden competition separately; the documented protocol does not send those pairs to the author's endpoint. Aggregate observations from our executor (token counts and scores) and our public-check results informed development, as the training builder's header describes. Our own statement, which this repository cannot prove: the server ran Telegraph's `adapterexec` unchanged for registrations up to 241 and the changed copy described above for 319, 343, 350 and 369, its log holds token counts and scores and no request text, and we did not train on text the node sent. Judges can have the log on request. r12b is the clearest case of this feedback; "Later packages" above says exactly what was used.
 - **Not derived from another module.** We downloaded and scored the Canonical package for comparison only.
 - **Surface checks on the training set.** The kit's probes scored 54.7% at telling the better answer from the worse one without the question, and 50.9% from length alone. These limited checks do not rule out other answer-style shortcuts.
 
@@ -165,6 +229,8 @@ A failure case to try: take a listed-subject row from `baseline/fixtures/astra_s
 
 ## How the adapter was built
 
+This section describes registration 87, built for the old foundation model. Registration 369, promoted on 1 Dec 2026 at 05:56 UTC, is a LoRA delta (rank 16, on the attention query and value matrices) and a two-class head on MiniCheck DeBERTa-v3-Large, trained on the first 120,000 pairs of a fixed shuffle of the same training set and then scaled to 0.9; see "After the foundation change".
+
 - A LoRA delta (rank 16, alpha 32) and a one-logit reward head on the shared Foundation Model (ModernBERT-base, release `modernbert-base-lora16-v1`). 13.5 MB. Class `judgment`.
 - 389,448 training pairs, one epoch at learning rate 0.0002, on a free Kaggle T4. (`scripts/kaggle_run.py` defaults to two epochs at 0.0001; this run overrode both.)
 - 365,080 pairs are built by `gen/build_r8.py` from public official lists (OFAC SDN and non-SDN, UN, EU, UK). Most take a real list entry, write a correct answer, and make the wrong answer by swapping one field (identifier, program, list, alias, date of birth, registration number, wallet owner) for another real entry's value. A second group teaches that a record must be about the entity asked for.
@@ -180,6 +246,8 @@ This repository supports scoring the registered packages. The builders show how 
 - Our first packages to pass the node's public check were the ones trained on list facts: every public list entry, with one field swapped for another real entry's value. We did not isolate that as the cause.
 - A sample of 29 pairs cannot separate two modules that are one pair apart.
 - A lead on our own files still did not carry to the node. r12b was ahead of registration 87 on the public test files and on another contributor's rows, and missed the public check by one pair, as r10 did.
+- It happened again on the new foundation model. Of three adapters, the one that scored highest on our validation file and on rows in our own style ordered the fewest hidden pairs: 15 of 30, against 19 of 29 for each of the other two.
+- The differences we had been choosing between were smaller than the noise. One trained adapter, at full strength and scaled to 0.9, was recorded at 19 of 29 and 23 of 29 on two samples of one pool version. Changing only the training seed moved our total on 2,336 outside pairs by 276.
 
 ## Files
 
